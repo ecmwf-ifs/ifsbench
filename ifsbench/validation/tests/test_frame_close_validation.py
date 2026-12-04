@@ -234,12 +234,11 @@ def test_validate_result_mismatch(tmp_path, caplog, test_frames):
 
     assert validate_result_identical(test_result, Path(ref_path), TestResult) is False
 
-    result_data_log = 'result data:\n          0    1  2\nStep 0  3.0  4.0  5\nStep 1  6.0  2.0  4'
-    reference_data_log = (
-        'reference data:\n          0    1  2\nStep 0  2.0  3.0  4\nStep 1  5.0  1.0  3'
+    deviation_log = (
+        'Result deviation (reference - result):\n'
+        '          0    1  2\nStep 0 -1.0 -1.0 -1\nStep 1 -1.0 -1.0 -1'
     )
     mismatch_log = 'First mismatch at (Step 0, 0): 3.0 != 2.0.'
 
-    assert result_data_log in caplog.messages
-    assert reference_data_log in caplog.messages
+    assert deviation_log in caplog.messages
     assert mismatch_log in caplog.messages
