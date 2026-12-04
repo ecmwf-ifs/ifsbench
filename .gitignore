@@ -11,3 +11,8 @@ ifsbench.egg-info/*
 /docs/source/ifsbench.*
 
 /artifacts/
+
+# Coverage reports
+htmlcov/
+.coverage
+coverage.xml
